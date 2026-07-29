@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="아이디어부터 회로와 코드까지 설계하는 아두이노 AI 프로젝트 도우미"
+    />
+    <title>Arduino Project Lab AI</title>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="circuit-decoration circuit-a" aria-hidden="true"></div>
+      <div class="circuit-decoration circuit-b" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="brand-icons" aria-hidden="true">
+          <span>∞</span><span>AI</span>
+        </div>
+        <div class="hero-copy">
+          <span class="hero-badge">AI 기반 설계 도우미</span>
+          <h1>Arduino Project Lab <em>AI</em></h1>
+          <p>아이디어부터 회로와 코드까지, 아두이노 프로젝트 설계 도우미</p>
+        </div>
+        <div class="hero-symbols" aria-hidden="true">
+          <span>&lt;/&gt;</span><span>●</span><span>⌁</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="api-card card" aria-labelledby="api-title">
+        <div class="section-heading compact">
+          <div class="heading-icon">🔑</div>
+          <div>
+            <p class="section-kicker">Secure session</p>
+            <h2 id="api-title">OpenAI API 연결</h2>
+          </div>
+          <div id="api-status" class="status-badge" data-state="empty" role="status">
+            <span></span>키 입력 필요
+          </div>
+        </div>
+        <div class="api-row">
+          <label class="api-input-wrap">
+            <span class="sr-only">OpenAI API Key</span>
+            <input
+              id="api-key"
+              type="password"
+              placeholder="sk-..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <button id="toggle-key" class="button secondary" type="button">
+            표시
+          </button>
+          <button
+            id="test-key"
+            class="button secondary"
+            type="button"
+            data-tippy-content="입력한 키로 모델 목록을 요청해 인증 상태를 확인합니다."
+          >
+            연결 확인
+          </button>
+          <button id="clear-key" class="button ghost danger" type="button">
+            초기화
+          </button>
+        </div>
+        <p class="helper-text">
+          입력한 API Key는 브라우저에 저장되지 않으며 현재 실행 중인
+          페이지에서만 사용됩니다. 이 방식은 교육용 실습을 위한 방식이며 실제
+          서비스에서는 서버 환경변수 사용을 권장합니다.
+        </p>
+      </section>
+
+      <section class="intro-card">
+        <div>
+          <p class="section-kicker">Start your build</p>
+          <h2>어떤 아두이노 프로젝트를 만들고 싶나요?</h2>
+          <p>
+            사용할 수 있는 부품과 원하는 기능을 선택하면 AI가 프로젝트 구조,
+            핀 연결, 알고리즘, 코드 및 오류 해결 방법을 설계해 드립니다.
+          </p>
+        </div>
+        <ol class="steps">
+          <li><strong>1</strong><span>보드와<br />부품 선택</span></li>
+          <li><strong>2</strong><span>기능과<br />조건 입력</span></li>
+          <li><strong>3</strong><span>AI 설계안<br />생성</span></li>
+        </ol>
+      </section>
+
+      <section class="examples-section" aria-labelledby="examples-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Quick start</p>
+            <h2 id="examples-title">예시 프로젝트 불러오기</h2>
+          </div>
+        </div>
+        <div id="example-grid" class="example-grid"></div>
+      </section>
+
+      <form id="project-form" novalidate>
+        <section class="card form-section" aria-labelledby="basic-title">
+          <div class="section-heading">
+            <div class="heading-icon">01</div>
+            <div>
+              <p class="section-kicker">Project profile</p>
+              <h2 id="basic-title">프로젝트 기본 정보</h2>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="field span-2">
+              <span>프로젝트 이름 <b>*</b></span>
+              <input
+                id="project-name"
+                name="projectName"
+                placeholder="예: 스마트 휴지통, 악어 룰렛, 자동 조명"
+                required
+              />
+            </label>
+            <label class="field span-2">
+              <span>프로젝트 설명 <b>*</b></span>
+              <textarea
+                id="project-description"
+                name="projectDescription"
+                rows="4"
+                placeholder="만들고 싶은 기능과 작동 방식을 자유롭게 작성하세요."
+                required
+              ></textarea>
+            </label>
+            <label class="field">
+              <span>프로젝트 목적</span>
+              <select name="purpose">
+                <option>생활 편의</option><option>안전</option><option>환경</option>
+                <option>게임</option><option>교육</option><option>스마트홈</option>
+                <option>자동화</option><option>기타</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>사용자 수준</span>
+              <select id="level" name="level">
+                <option>입문</option><option selected>초급</option>
+                <option>중급</option><option>고급</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>대상</span>
+              <select name="audience">
+                <option>중학생</option><option selected>고등학생</option>
+                <option>대학생</option><option>교사</option><option>일반 사용자</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>제작 방식</span>
+              <select name="workType">
+                <option>개인 프로젝트</option><option>2인 팀 프로젝트</option>
+                <option>3~4인 팀 프로젝트</option><option selected>수업 실습</option>
+                <option>수행평가</option><option>동아리 프로젝트</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>예상 제작 시간</span>
+              <select id="duration" name="duration">
+                <option>1차시</option><option>2차시</option>
+                <option selected>3~4차시</option><option>5차시 이상</option>
+                <option>직접 입력</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>사용 보드</span>
+              <select id="board" name="board">
+                <option selected>Arduino UNO</option><option>Arduino Nano</option>
+                <option>Arduino Mega</option><option>ESP32</option><option>기타</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="card form-section" aria-labelledby="parts-title">
+          <div class="section-heading">
+            <div class="heading-icon">02</div>
+            <div>
+              <p class="section-kicker">Hardware inventory</p>
+              <h2 id="parts-title">사용 가능한 부품</h2>
+            </div>
+            <button id="clear-parts" class="button ghost" type="button">
+              전체 선택 해제
+            </button>
+          </div>
+          <div id="parts-groups"></div>
+          <label class="field hidden-field" id="other-part-wrap">
+            <span>기타 부품 직접 입력</span>
+            <input id="other-part" placeholder="부품명을 쉼표로 구분해 입력하세요." />
+          </label>
+        </section>
+
+        <section class="card form-section" aria-labelledby="conditions-title">
+          <div class="section-heading">
+            <div class="heading-icon">03</div>
+            <div>
+              <p class="section-kicker">Behavior & constraints</p>
+              <h2 id="conditions-title">기능과 설계 조건</h2>
+            </div>
+          </div>
+          <h3 class="subheading">프로젝트 기능 조건</h3>
+          <div id="feature-grid" class="choice-grid compact-grid"></div>
+          <label class="field hidden-field" id="other-feature-wrap">
+            <span>기타 기능 직접 입력</span>
+            <input id="other-feature" placeholder="추가할 기능을 입력하세요." />
+          </label>
+          <div class="form-grid condition-fields">
+            <label class="field span-2">
+              <span>핀 사용 조건</span>
+              <textarea
+                name="pinConditions"
+                rows="4"
+                placeholder="예: 서보모터는 13번, 부저는 12번 핀 사용 / 0번과 1번 핀은 사용하지 않기"
+              ></textarea>
+              <small>
+                특정 핀을 반드시 사용해야 한다면 입력하세요. 입력하지 않으면 AI가
+                부품 특성을 고려하여 적절한 핀을 배정합니다.
+              </small>
+            </label>
+            <label class="field span-2">
+              <span>추가 제약 조건</span>
+              <textarea
+                name="constraints"
+                rows="5"
+                placeholder="예: delay() 사용을 최소화하고 millis() 기반으로 작성해 주세요."
+              ></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="card form-section" aria-labelledby="outputs-title">
+          <div class="section-heading">
+            <div class="heading-icon">04</div>
+            <div>
+              <p class="section-kicker">Deliverables</p>
+              <h2 id="outputs-title">생성 항목 선택</h2>
+            </div>
+            <div class="button-group">
+              <button id="select-all-outputs" class="button ghost" type="button">
+                전체 선택
+              </button>
+              <button id="clear-all-outputs" class="button ghost" type="button">
+                전체 해제
+              </button>
+            </div>
+          </div>
+          <div id="output-grid" class="output-grid"></div>
+        </section>
+
+        <section class="action-card">
+          <div>
+            <h2>프로젝트가 아직 막연한가요?</h2>
+            <p>선택한 보드와 부품을 바탕으로 서로 다른 아이디어 3개를 받아보세요.</p>
+          </div>
+          <button
+            id="recommend-button"
+            class="button recommend"
+            type="button"
+            data-tippy-content="현재 선택한 보드, 부품, 수준, 시간과 목적을 사용합니다."
+          >
+            ✦ AI 프로젝트 아이디어 추천
+          </button>
+        </section>
+
+        <div class="generate-area">
+          <button
+            id="generate-button"
+            class="button generate"
+            type="submit"
+            data-tippy-content="입력한 모든 조건을 Responses API로 보내 완성된 설계안을 생성합니다."
+          >
+            <span>⚡</span> AI 프로젝트 설계안 생성
+          </button>
+          <p>요청 내용과 출력 길이에 따라 잠시 시간이 걸릴 수 있습니다.</p>
+        </div>
+      </form>
+
+      <section id="loading-panel" class="loading-panel card" hidden aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="section-kicker">AI is designing</p>
+        <h2 id="loading-message">프로젝트 조건을 분석하고 있습니다.</h2>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <p id="loading-step">1 / 5</p>
+      </section>
+
+      <section id="error-panel" class="error-panel card" hidden role="alert">
+        <div>
+          <strong>요청을 완료하지 못했습니다.</strong>
+          <p id="error-message"></p>
+        </div>
+        <details>
+          <summary>오류 상세 정보</summary>
+          <pre id="error-detail"></pre>
+        </details>
+      </section>
+
+      <section id="result-section" class="result-section" hidden aria-labelledby="result-title">
+        <div class="result-header">
+          <div>
+            <p class="section-kicker">Generated blueprint</p>
+            <h2 id="result-title">AI 프로젝트 설계안</h2>
+          </div>
+          <span id="result-model" class="model-badge"></span>
+        </div>
+
+        <div class="result-card">
+          <div id="result-tabs" class="tabs" role="tablist"></div>
+          <div id="tab-panels"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="copy-all" class="button secondary" type="button">전체 내용 복사</button>
+          <button id="copy-code" class="button secondary" type="button">코드만 복사</button>
+          <button id="regenerate" class="button secondary" type="button">다시 생성</button>
+          <button id="show-revision" class="button secondary" type="button">결과 수정</button>
+          <button id="reset-form" class="button secondary" type="button">입력값 초기화</button>
+          <button id="download-md" class="button secondary" type="button">마크다운 다운로드</button>
+          <button id="download-txt" class="button secondary" type="button">텍스트 다운로드</button>
+          <button id="print-result" class="button secondary" type="button">인쇄하기</button>
+        </div>
+
+        <div id="revision-panel" class="revision-panel card" hidden>
+          <div class="section-heading compact">
+            <div>
+              <p class="section-kicker">Refine result</p>
+              <h2>결과 수정 요청</h2>
+            </div>
+            <button id="restore-result" class="button ghost" type="button" disabled>
+              이전 결과로 돌아가기
+            </button>
+          </div>
+          <label class="field">
+            <span>수정할 내용을 입력하세요.</span>
+            <textarea
+              id="revision-request"
+              rows="4"
+              placeholder="예: delay() 없이 millis()로 수정하고 버튼 핀을 2번으로 변경해 주세요."
+            ></textarea>
+          </label>
+          <button id="apply-revision" class="button primary" type="button">수정 반영</button>
+        </div>
+
+        <aside class="safety-card">
+          <h3>⚠ 제작 전 안전 확인</h3>
+          <ul>
+            <li>회로 연결 전 반드시 전원을 분리하세요.</li>
+            <li>LED에는 적절한 저항을 연결하세요.</li>
+            <li>모터는 아두이노 출력 핀에 직접 연결하지 마세요.</li>
+            <li>외부 전원을 사용하는 경우 GND를 공통으로 연결하세요.</li>
+            <li>부품의 정격 전압과 최대 전류를 확인하세요.</li>
+            <li>제작 전 교사 또는 지도자의 확인을 받으세요.</li>
+            <li>AI가 생성한 회로와 코드는 실제 제작 전에 반드시 검토하세요.</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="recommend-dialog" class="recommend-dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="section-kicker">AI recommendations</p>
+          <h2>추천 프로젝트 아이디어</h2>
+        </div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="닫기">×</button>
+      </div>
+      <div id="recommend-results" class="recommend-results"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+      <p><strong>Arduino Project Lab AI</strong> · 교육용 프로젝트 설계 도우미</p>
+      <p>AI 생성 결과는 실제 제작 전에 반드시 교사 또는 지도자와 검토하세요.</p>
+      <small>© 2026 Arduino Project Lab AI</small>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
